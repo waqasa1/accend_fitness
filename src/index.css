@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: "Sora", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-brand-primary: #8b5cf6; /* Violet-500 */
+  --color-brand-secondary: #06b6d4; /* Cyan-500 */
+  --color-brand-accent: #f97316; /* Orange-500 */
+
+  --color-dark: #0f172a; /* Slate-900 */
+  --color-darker: #020617; /* Slate-950 */
+  
+  --radius-xl: 12px;
+  --radius-2xl: 20px;
+
+  --animate-gradient-pulse: gradient-pulse 8s ease infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes gradient-pulse {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-dark text-slate-100 font-sans antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-bold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply backdrop-blur-md bg-white/5 border border-white/10;
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-linear-to-r from-brand-primary to-brand-secondary;
+  }
+  .bg-gradient-premium {
+    @apply bg-linear-to-r from-brand-primary to-brand-secondary;
+  }
+  .btn-primary {
+    @apply px-8 py-4 bg-linear-to-r from-brand-primary to-brand-secondary rounded-full font-bold text-white hover:scale-105 transition-transform duration-300 shadow-xl shadow-brand-primary/20 cursor-pointer;
+  }
+  .btn-secondary {
+    @apply px-8 py-4 backdrop-blur-md bg-white/5 border border-white/10 rounded-full font-bold text-white hover:bg-white/10 transition-all duration-300 cursor-pointer;
+  }
+}
